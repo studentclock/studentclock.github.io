@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="226 132 210 246" width="210" height="246">
+<!-- Student Clock icon (full colour): a clock in a ring of four violet pieces, two rounded hands, a graduation cap with its tassel. Coordinates: the pixels of the approved picture (1536 x 512). -->
+<defs>
+<linearGradient id="sc-board" gradientUnits="userSpaceOnUse" x1="246" y1="0" x2="430" y2="0"><stop offset="0" stop-color="#6224F2"/><stop offset="0.09" stop-color="#5F22EF"/><stop offset="0.29" stop-color="#5D21E5"/><stop offset="0.48" stop-color="#5920DB"/><stop offset="0.67" stop-color="#4C1EBD"/><stop offset="0.86" stop-color="#3F16A2"/><stop offset="1" stop-color="#3B1398"/></linearGradient>
+<linearGradient id="sc-deep" gradientUnits="userSpaceOnUse" x1="310" y1="362" x2="262" y2="226"><stop offset="0" stop-color="#5920DD"/><stop offset="0.55" stop-color="#6424F2"/><stop offset="1" stop-color="#6827F3"/></linearGradient>
+<linearGradient id="sc-top" gradientUnits="userSpaceOnUse" x1="270" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#8F5EFB"/><stop offset="0.1" stop-color="#8F5EFB"/><stop offset="0.23" stop-color="#8B5AF7"/><stop offset="0.31" stop-color="#8653FA"/><stop offset="0.43" stop-color="#7F4CFA"/><stop offset="0.78" stop-color="#8252FA"/><stop offset="0.83" stop-color="#8656FE"/><stop offset="0.89" stop-color="#9068F9"/><stop offset="1" stop-color="#9167F9"/></linearGradient>
+<linearGradient id="sc-pale" gradientUnits="userSpaceOnUse" x1="0" y1="228" x2="0" y2="270"><stop offset="0" stop-color="#D3C0F2"/><stop offset="0.2" stop-color="#CDBCF8"/><stop offset="0.4" stop-color="#C9B6FA"/><stop offset="0.6" stop-color="#C1A9FB"/><stop offset="0.75" stop-color="#BCA1FA"/><stop offset="0.9" stop-color="#B89DF6"/><stop offset="1" stop-color="#B29AF8"/></linearGradient>
+<linearGradient id="sc-medium" gradientUnits="userSpaceOnUse" x1="0" y1="255" x2="0" y2="370"><stop offset="0" stop-color="#9A71FF"/><stop offset="0.06" stop-color="#9A71FF"/><stop offset="0.23" stop-color="#9366FB"/><stop offset="0.39" stop-color="#8451FF"/><stop offset="0.65" stop-color="#834FFB"/><stop offset="0.84" stop-color="#8851FF"/><stop offset="0.9" stop-color="#9061FC"/><stop offset="0.96" stop-color="#9567FC"/><stop offset="1" stop-color="#9567FC"/></linearGradient>
+</defs>
+<!-- tassel: cord from the board's right corner, and its capsule -->
+<path fill="#321383" d="M422.9 185.28L426.3 185.28L426.3 223L422.9 223Z"/>
+<rect fill="#321383" x="417.2" y="219" width="16.8" height="29.5" rx="8.4"/>
+<!-- cap board: a rounded rhombus, slightly tilted, lighter on the left -->
+<path fill="url(#sc-board)" d="M315.88 138.28A35 35 0 0 1 348.58 137.79L421.46 174.92A13.4 13.4 0 0 1 421.13 198.96L351.46 232.06A10 10 0 0 1 343.61 232.37L255.41 198.86A14.6 14.6 0 0 1 253.58 172.4Z"/>
+<!-- cap band: white, its top edge an arc under the board -->
+<path fill="#F6F0FD" d="M287.5 250L287.5 191.48Q287.5 187.48 292.5 187.48C293.17 187.12 295.17 185.93 296.5 185.3C297.83 184.67 299.17 184.12 300.5 183.69C301.83 183.26 303.17 183.05 304.5 182.73C305.83 182.41 307.17 181.98 308.5 181.76C309.83 181.54 311.17 181.57 312.5 181.4C313.83 181.24 315.17 180.92 316.5 180.77C317.83 180.62 319.17 180.57 320.5 180.5C321.83 180.43 323.17 180.37 324.5 180.34C325.83 180.31 327.17 180.29 328.5 180.3C329.83 180.31 331.17 180.31 332.5 180.42C333.83 180.53 335.17 180.77 336.5 180.97C337.83 181.17 339.17 181.4 340.5 181.64C341.83 181.88 343.17 182.16 344.5 182.43C345.83 182.7 347.17 182.95 348.5 183.27C349.83 183.59 351.17 183.97 352.5 184.36C353.83 184.75 355.17 185.2 356.5 185.61C357.83 186.03 359.17 186.34 360.5 186.85C361.83 187.36 363.17 188.01 364.5 188.66C365.83 189.31 367.17 190.04 368.5 190.75C369.83 191.46 371.17 192.14 372.5 192.94C373.83 193.74 375.17 194.63 376.5 195.55C377.83 196.47 379.17 197.45 380.5 198.47C381.83 199.5 383.83 201.16 384.5 201.7Q387 202.7 387 207.7L387 250Z"/>
+<!-- the clock's white face -->
+<circle fill="#F7F2FC" cx="323.21" cy="282.6" r="67.67"/>
+<!-- ring: deep piece, from under the medium's round end round by nine o'clock to under the top piece -->
+<path fill="url(#sc-deep)" d="M342.22 373.65A94.79 94.79 0 0 1 272.28 200.54L287.88 226.06A66.67 66.67 0 0 0 337.07 347.81Z"/>
+<!-- ring: top piece, its start a slanted edge over the deep piece -->
+<path fill="url(#sc-top)" d="M257.86 211.6A94.79 94.79 0 0 1 399.2 225.21L377.15 243.41A66.67 66.67 0 0 0 280.36 231.53Z"/>
+<!-- ring: medium piece, from under the pale piece to its round end over the deep piece at six o'clock -->
+<path fill="url(#sc-medium)" d="M413.63 254.8A94.79 94.79 0 0 1 331.6 375.28A13.2 13.2 0 0 1 329.6 348.96A66.67 66.67 0 0 0 387.3 264.22Z"/>
+<!-- ring: pale piece, slanted at both ends -->
+<path fill="url(#sc-pale)" d="M396.18 221.28A94.79 94.79 0 0 1 415.56 262.84L389.06 272.17A66.67 66.67 0 0 0 371.97 237.13Z"/>
+<!-- hands: one up, one down to the right, rounded, and the hub where they meet -->
+<path fill="none" stroke="#4617BB" stroke-width="14.6" stroke-linecap="round" d="M323.5 286.12L323.5 247.2"/>
+<path fill="none" stroke="#4617BB" stroke-width="14.6" stroke-linecap="round" d="M323.5 286.12L356.71 294.26"/>
+<circle fill="#4617BB" cx="323.5" cy="286.62" r="9.6"/>
+</svg>
