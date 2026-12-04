@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>החשבון ב-Student Clock</title>
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+[hidden] { display: none !important; }
+.act { text-align: center; max-width: 480px; margin-inline: auto; margin-top: 28px; padding: 34px 26px 30px; }
+.act h1 { font-size: 26px; margin: 4px 0 8px; outline: none; }
+.act p { margin: 8px 0; }
+.badge { width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; background: var(--soft); color: var(--p); }
+.badge.ok { background: #e2f5e9; color: #177a45; }
+.badge.no { background: #fdecea; color: #b3261e; }
+.badge svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.spin { width: 30px; height: 30px; border: 3px solid #d9d2f6; border-top-color: var(--p); border-radius: 50%; animation: turn .8s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+.mail { direction: ltr; unicode-bidi: isolate; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.act form { margin-top: 18px; text-align: start; }
+.act label.name { display: block; font-weight: 600; font-size: 15px; color: var(--muted); margin: 0 4px 6px; }
+.act input.field { width: 100%; min-height: 54px; padding: 0 16px; border: 1px solid #cfc9e6; border-radius: 16px; font: inherit; direction: ltr; text-align: start; background: #fff; color: var(--ink); }
+.act input.field:focus-visible { outline: 3px solid var(--p); outline-offset: 2px; }
+.act .see { display: flex; align-items: center; gap: 8px; margin: 12px 4px 0; font-size: 15px; color: var(--ink2); }
+.act .see input { width: 20px; height: 20px; accent-color: var(--p); }
+.act .err { color: #b3261e; font-size: 15px; margin: 10px 4px 0; text-align: start; }
+.btn { display: block; width: 100%; min-height: 54px; margin-top: 16px; padding: 0 18px; border: 0; border-radius: 18px; background: var(--p); color: #fff; font: 600 17px/1.2 Rubik, 'Segoe UI', Arial, sans-serif; cursor: pointer; }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.btn[disabled] { opacity: .5; cursor: default; }
+footer.one { text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <a id="home" href="../index.html" aria-label="Student Clock"><img src="../assets/logo.svg" alt="Student Clock" width="170" height="34"></a>
+</header>
+<main id="main">
+<section class="card act" aria-live="polite">
+  <div id="badge" class="badge"><div class="spin"></div></div>
+  <h1 id="title" tabindex="-1">רק רגע…</h1>
+  <p id="mail" class="mail" hidden></p>
+  <p id="text" hidden></p>
+  <form id="form" hidden novalidate>
+    <label class="name" id="pass_label" for="pass">סיסמה חדשה (8 תווים לפחות)</label>
+    <input class="field" id="pass" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" minlength="8" aria-describedby="err">
+    <label class="see"><input id="see" type="checkbox"><span id="see_label">הצגת הסיסמה</span></label>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button class="btn" id="go" type="submit">שמירת הסיסמה</button>
+  </form>
+  <button class="btn" id="retry" type="button" hidden></button>
+</section>
+<noscript><section class="card"><p>כדי להשלים את הפעולה צריך להפעיל JavaScript בדפדפן.</p><p lang="en" dir="ltr">JavaScript is needed to complete this step.</p></section></noscript>
+</main>
+<footer class="one"><p id="by">Student Clock · שעון אישי ללמידה</p></footer>
+<script>
+(function () {
+  'use strict';
+  var KEY = "AIzaSyBiREjIJzy6jCm1Fn37ZbeiWhSj1KWxuSA";
+  var W = {"he":{"page":"החשבון ב-Student Clock","by":"Student Clock · שעון אישי ללמידה","wait":"רק רגע…","verify_wait":"מאמתים את הכתובת…","verify_h":"כתובת האימייל אומתה","verify_p":"אפשר לחזור לאפליקציה: היא תמשיך מעצמה.","old_h":"הקישור כבר לא בתוקף","old_verify":"ייתכן שהכתובת כבר אומתה: חזרו לאפליקציה, והיא תמשיך מעצמה. אם לא, בקשו שם קישור חדש (\"שליחה חוזרת\").","old_p":"הקישור כבר נוצל או שעבר זמנו. אפשר לבקש קישור חדש באפליקציה.","bad_h":"הקישור אינו תקין","bad_p":"פתחו את הקישור מההודעה האחרונה שקיבלתם, או בקשו קישור חדש באפליקציה.","off_h":"לא הצלחנו להתחבר","off_p":"בדקו את החיבור לאינטרנט ונסו שוב.","retry":"ניסיון נוסף","reset_h":"בחירת סיסמה חדשה","reset_p":"לחשבון של הכתובת הזאת. אחרי השמירה אפשר להתחבר באפליקציה עם הסיסמה החדשה.","reset_label":"סיסמה חדשה (8 תווים לפחות)","reset_show":"הצגת הסיסמה","reset_go":"שמירת הסיסמה","weak":"הסיסמה צריכה להכיל לפחות 8 תווים.","reset_done_h":"הסיסמה הוחלפה","reset_done_p":"אפשר להתחבר באפליקציה עם הסיסמה החדשה.","recover_h":"כתובת האימייל שוחזרה","recover_p":"זו שוב הכתובת של החשבון. אם לא אתם ביקשתם לשנות אותה, כדאי לבחור סיסמה חדשה באפליקציה."},"en":{"page":"Your Student Clock account","by":"Student Clock · a personal clock for studying","wait":"One moment…","verify_wait":"Confirming the address…","verify_h":"Your email address is confirmed","verify_p":"You can go back to the app: it carries on by itself.","old_h":"This link is no longer valid","old_verify":"The address may be confirmed already: go back to the app, and it carries on by itself. If it does not, ask there for a new link (\"Send again\").","old_p":"The link was used already, or is too old. You can ask for a new one in the app.","bad_h":"This link is not valid","bad_p":"Open the link from the latest message you received, or ask for a new one in the app.","off_h":"We could not connect","off_p":"Check your internet connection and try again.","retry":"Try again","reset_h":"Choose a new password","reset_p":"For the account of this address. Once it is saved, sign in to the app with the new password.","reset_label":"New password (at least 8 characters)","reset_show":"Show the password","reset_go":"Save the password","weak":"The password needs at least 8 characters.","reset_done_h":"The password was changed","reset_done_p":"You can sign in to the app with the new password.","recover_h":"The email address was restored","recover_p":"It is the account’s address again. If it was not you who asked to change it, choose a new password in the app."}};
+  var q = new URLSearchParams(location.search);
+  var lang = q.get('lang') === 'en' ? 'en' : 'he';
+  var mode = q.get('mode') || '';
+  var code = q.get('oobCode') || '';
+  var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var API = (local && q.get('emu') ? 'http://' + q.get('emu') + '/' : 'https://') + 'identitytoolkit.googleapis.com/v1/accounts:';
+  var w = W[lang];
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+  document.title = w.page;
+  if (lang === 'en') $('home').href = '../en/index.html';
+  $('by').textContent = w.by;
+  $('pass_label').textContent = w.reset_label;
+  $('see_label').textContent = w.reset_show;
+  $('go').textContent = w.reset_go;
+  // the code leaves the address bar once it was read: not kept in the browser's history, not sent on by a link
+  try { history.replaceState(null, '', location.pathname); } catch (e) { /* a browser that will not: the page works all the same */ }
+
+  var MARK = {
+    ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    no: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
+    key: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>'
+  };
+  function show(kind, title, text, mail) {
+    var b = $('badge');
+    b.className = 'badge' + (kind === 'ok' ? ' ok' : kind === 'no' ? ' no' : '');
+    b.innerHTML = kind === 'wait' ? '<div class="spin"></div>' : MARK[kind];
+    $('title').textContent = title;
+    $('text').textContent = text || '';
+    $('text').hidden = !text;
+    $('mail').textContent = mail || '';
+    $('mail').hidden = !mail;
+    $('form').hidden = kind !== 'key';
+    $('retry').hidden = true;
+    if (kind !== 'wait') $('title').focus();
+  }
+  function ask(method, body) {
+    return fetch(API + method + '?key=' + encodeURIComponent(KEY), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) {
+        return r.json().then(function (j) {
+          if (r.ok) return j;
+          var e = new Error('refused');
+          e.why = (j && j.error && j.error.message) || 'REFUSED';
+          throw e;
+        });
+      });
+  }
+  // the server said no (the code was used, is too old, or is not one of ours), or it could not be reached
+  function failed(e, again) {
+    if (e && typeof e.why === 'string') return show('no', w.old_h, mode === 'verifyEmail' ? w.old_verify : w.old_p);
+    show('no', w.off_h, w.off_p);
+    var b = $('retry');
+    b.textContent = w.retry;
+    b.hidden = false;
+    b.onclick = again;
+  }
+  function verify() {
+    show('wait', w.verify_wait);
+    ask('update', { oobCode: code }).then(function (j) { show('ok', w.verify_h, w.verify_p, j.email); }, function (e) { failed(e, verify); });
+  }
+  function recover() {
+    show('wait', w.wait);
+    ask('resetPassword', { oobCode: code })
+      .then(function (j) { return ask('update', { oobCode: code }).then(function () { show('ok', w.recover_h, w.recover_p, j.email); }); })
+      .catch(function (e) { failed(e, recover); });
+  }
+  function reset() {
+    show('wait', w.wait);
+    ask('resetPassword', { oobCode: code }).then(function (j) {
+      show('key', w.reset_h, w.reset_p, j.email);
+      $('pass').focus();
+    }, function (e) { failed(e, reset); });
+  }
+  $('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = $('err');
+    var say = function (text) { err.textContent = text; err.hidden = false; $('pass').focus(); };
+    if ($('pass').value.length < 8) return say(w.weak);
+    err.hidden = true;
+    $('go').disabled = true;
+    ask('resetPassword', { oobCode: code, newPassword: $('pass').value }).then(function () {
+      show('ok', w.reset_done_h, w.reset_done_p);
+    }, function (e) {
+      $('go').disabled = false;
+      if (e && typeof e.why === 'string') {
+        if (/WEAK_PASSWORD|PASSWORD_DOES_NOT_MEET/.test(e.why)) return say(w.weak);
+        return show('no', w.old_h, w.old_p);
+      }
+      say(w.off_p);
+    });
+  });
+  $('see').addEventListener('change', function () { $('pass').type = this.checked ? 'text' : 'password'; });
+
+  if (!code) show('no', w.bad_h, w.bad_p);
+  else if (mode === 'verifyEmail') verify();
+  else if (mode === 'resetPassword') reset();
+  else if (mode === 'recoverEmail') recover();
+  else show('no', w.bad_h, w.bad_p);
+})();
+</script>
+</body>
+</html>
